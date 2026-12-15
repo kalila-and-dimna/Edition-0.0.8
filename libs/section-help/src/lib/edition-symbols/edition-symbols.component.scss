@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  width: min(40rem, 100%);
+  margin: 2rem auto;
+  padding: 0 1.25rem 3rem;
+  font-family: 'Times New Roman', Times, serif;
+  color: inherit;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.symbol-columns {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.symbol-columns th,
+.symbol-columns td {
+  padding: 0.7rem 1rem;
+  vertical-align: baseline;
+  text-align: left;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.symbol-columns thead th {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.symbol-columns .symbol,
+.symbol-columns thead th:first-child {
+  width: 8.5rem;
+}
+
+.symbol-columns .symbol {
+  font-family: 'Source Sans 3 Variable', 'Source Sans 3', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.symbol-columns .meaning {
+  text-align: justify;
+  text-align-last: left;
+}

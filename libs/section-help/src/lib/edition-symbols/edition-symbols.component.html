@@ -1,0 +1,17 @@
+<section class="edition-symbols" id="edition-symbols">
+  <h1>Edition symbols</h1>
+  <table class="symbol-columns">
+    <thead>
+      <tr>
+        <th scope="col">Symbol</th>
+        <th scope="col">Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let symbol of symbols">
+        <th scope="row" class="symbol">{{ symbol.mark }}</th>
+        <td class="meaning">{{ symbol.meaning }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

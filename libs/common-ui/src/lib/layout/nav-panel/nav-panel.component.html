@@ -126,45 +126,39 @@
           [expanded]="expanded.guidesPanelOpen"
           (opened)="expanded.guidesPanelOpen = true"
           (closed)="expanded.guidesPanelOpen = false"
-          disabled
         >
           <mat-expansion-panel-header>
-            <mat-panel-title>Guides <span class="nav-soon">soon</span></mat-panel-title>
+            <mat-panel-title>Guides</mat-panel-title>
           </mat-expansion-panel-header>
           <div class="nav-panel-body">
-            <a class="nav-sublink" [routerLink]="['/guides']">Overview</a>
-            <a class="nav-sublink" [routerLink]="['/guides/glossary']">Glossary</a>
-            <a class="nav-sublink" [routerLink]="['/guides/editing-workflow']"
-              >Editing Workflow</a
-            >
             <a
               class="nav-sublink"
               [routerLink]="['/guides/transcription-guidelines']"
+              routerLinkActive="active"
+              (click)="closeClicked.emit()"
               >Transcription Guidelines</a
             >
             <a
               class="nav-sublink"
-              [routerLink]="['/guides/segmentation-and-collation-principles']"
-              >Segmentation and Collation Principles</a
-            >
-            <a
-              class="nav-sublink"
-              [routerLink]="['/guides/middle-arabic-features']"
-              >Middle Arabic Features</a
-            >
-            <a
-              class="nav-sublink"
-              [routerLink]="['/', 'guides', 'dissemination-history']"
+              [routerLink]="['/guides/dissemination-history']"
+              routerLinkActive="active"
+              (click)="closeClicked.emit()"
               >Kalila wa-Dimna Dissemination History</a
             >
-            <a
-              class="nav-sublink"
-              [routerLink]="['/guides/kalila-wa-dimna-research-and-publications']"
-              >Kalila wa-Dimna Research and Publications</a
+            <span class="nav-sublink-soon">Overview <span class="nav-soon">soon</span></span>
+            <span class="nav-sublink-soon">Glossary <span class="nav-soon">soon</span></span>
+            <span class="nav-sublink-soon">Editing Workflow <span class="nav-soon">soon</span></span>
+            <span class="nav-sublink-soon">Edition symbols <span class="nav-soon">soon</span></span>
+            <span class="nav-sublink-soon"
+              >Segmentation and Collation Principles <span class="nav-soon">soon</span></span
             >
-            <a class="nav-sublink" [routerLink]="['/guides/technical-aspects']"
-              >Technical Aspects</a
+            <span class="nav-sublink-soon"
+              >Middle Arabic Features <span class="nav-soon">soon</span></span
             >
+            <span class="nav-sublink-soon"
+              >Kalila wa-Dimna Research and Publications <span class="nav-soon">soon</span></span
+            >
+            <span class="nav-sublink-soon">Technical Aspects <span class="nav-soon">soon</span></span>
           </div>
         </mat-expansion-panel>
       </mat-accordion>

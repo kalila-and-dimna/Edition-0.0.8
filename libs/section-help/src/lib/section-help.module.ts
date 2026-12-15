@@ -5,17 +5,40 @@ import { SectionHelpComponent } from './section-help.component';
 import { LayoutModule } from '@kalila-edition/common-ui';
 import { TranscriptionGuidelinesComponent } from './transcription-guidelines/transcription-guidelines.component';
 import { TranscriptionGuidelinesTitleComponent } from './transcription-guidelines/transcription-guidelines-title.component';
+import { EditionSymbolsComponent } from './edition-symbols/edition-symbols.component';
+import { EditionSymbolsTitleComponent } from './edition-symbols/edition-symbols-title.component';
 
 @NgModule({
-  declarations: [SectionHelpComponent, TranscriptionGuidelinesComponent, TranscriptionGuidelinesTitleComponent],
+  declarations: [
+    SectionHelpComponent,
+    TranscriptionGuidelinesComponent,
+    TranscriptionGuidelinesTitleComponent,
+    EditionSymbolsComponent,
+    EditionSymbolsTitleComponent,
+  ],
   imports: [
     CommonModule,
     LayoutModule,
     RouterModule.forChild([
       {
         path: '',
+        title: 'KwD Edition - Edition symbols',
         component: SectionHelpComponent,
         pathMatch: 'full',
+        children: [
+          { path: '', component: EditionSymbolsComponent, outlet: 'content' },
+          { path: '', component: EditionSymbolsTitleComponent, outlet: 'title' },
+        ],
+      },
+      {
+        path: 'edition-symbols',
+        title: 'KwD Edition - Edition symbols',
+        component: SectionHelpComponent,
+        pathMatch: 'full',
+        children: [
+          { path: '', component: EditionSymbolsComponent, outlet: 'content' },
+          { path: '', component: EditionSymbolsTitleComponent, outlet: 'title' },
+        ],
       },
       {
         path: 'transcription-guidelines',

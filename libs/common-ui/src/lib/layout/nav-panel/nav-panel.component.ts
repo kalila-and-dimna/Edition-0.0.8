@@ -19,18 +19,29 @@ export class NavPanelComponent implements OnInit {
 
   constructor(private route: ActivatedRoute, private router: Router) { }
   ngOnInit(): void {
+    this.syncOpenPanels(this.router.url);
 
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event) => {
         const navigationEndEvent = event as NavigationEnd;
         const current = navigationEndEvent.urlAfterRedirects;
-        if (current.includes('/manuscripts/')) {
-          this.expanded = {
-            ...this.expanded,
-            manuscriptPanelOpen: true,
-          };
-        }
+        this.syncOpenPanels(current);
       });
+  }
+
+  private syncOpenPanels(url: string): void {
+    if (url.includes('/manuscripts/')) {
+      this.expanded = {
+        ...this.expanded,
+        manuscriptPanelOpen: true,
+      };
+    }
+    if (url.includes('/guides')) {
+      this.expanded = {
+        ...this.expanded,
+        guidesPanelOpen: true,
+      };
+    }
   }
 }
